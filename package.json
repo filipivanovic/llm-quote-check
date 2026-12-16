@@ -1,0 +1,54 @@
+{
+  "name": "llm-quote-check",
+  "version": "0.1.0",
+  "description": "Check that a quote from an LLM really appears in the source text, and find where. Ignores case, whitespace and quote styles; accepts quotes shortened with \"...\"; rejects paraphrases.",
+  "keywords": [
+    "llm",
+    "ai",
+    "quotes",
+    "citations",
+    "grounding",
+    "hallucination",
+    "rag",
+    "verification",
+    "highlight"
+  ],
+  "license": "MIT",
+  "author": "Filip Ivanovic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filipivanovic/llm-quote-check.git"
+  },
+  "homepage": "https://github.com/filipivanovic/llm-quote-check#readme",
+  "bugs": {
+    "url": "https://github.com/filipivanovic/llm-quote-check/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
